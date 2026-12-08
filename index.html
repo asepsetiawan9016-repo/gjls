@@ -58,6 +58,18 @@ h2{font-size:1.1rem;font-weight:700;margin-bottom:1rem}
 .empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:20px;padding:3rem 1.5rem;text-align:center}
 .empty .ic{width:56px;height:56px;margin:0 auto 1rem;border-radius:16px;background:var(--ks);color:var(--k);display:grid;place-items:center;font-size:1.6rem}
 .empty p{color:var(--muted);max-width:42ch;margin:.4rem auto 0}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:16px;padding:1.1rem 1.25rem;margin-bottom:.75rem}
+.note h3{font-size:1rem;margin-bottom:.35rem}
+.note .id{color:var(--muted);font-size:.9rem;font-style:italic;margin-top:.4rem}
+.sec{margin:2rem 0 1rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1rem 1.25rem;margin-bottom:.75rem}
+.q p{font-weight:600;margin-bottom:.5rem}
+.q label{display:flex;gap:.6rem;align-items:center;padding:.5rem .7rem;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.q label:hover{background:var(--bg)}
+.q label.ok{border-color:var(--c8);background:var(--c8s)}
+.q label.no{border-color:#E5484D;background:rgba(229,72,77,.12)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:.8rem 1.4rem;background:var(--k);color:#fff;cursor:pointer}
+.res{display:inline-block;margin:.75rem 0 0 1rem;font-weight:700}
 .view{animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -84,8 +96,56 @@ h2{font-size:1.1rem;font-weight:700;margin-bottom:1rem}
 </div>
 <script>
 // Tambahkan materi di sini: { judul: "...", ket: "...", link: "..." }
+// n: [judul, catatan English, catatan Indonesia] · q: [soal, pilihan, indeks jawaban benar]
+const M7 = [
+ { judul: "Greetings, To Be & Introducing Someone", ket: "Menyapa, to be (am/is/are), memperkenalkan orang lain",
+   n: [["Greetings", "Formal: Good morning / Good afternoon / Good evening. Informal: Hi! Hello! How are you? — I’m fine, thank you.", "Salam formal untuk guru dan orang tua, informal untuk teman. Jawab “How are you?” dengan “I’m fine, thank you.”"],
+       ["To Be (am, is, are)", "I → am; he, she, it → is; you, we, they → are. She is a student. They are my friends.", "To be berarti “adalah”. Negatif: tambah not (I am not sad). Tanya: to be di depan (Is she a student?)."],
+       ["Introducing Someone", "This is my friend, Rina. She is from Jambi. — Nice to meet you. — Nice to meet you too.", "Pakai “This is…” untuk memperkenalkan orang lain, lalu sebut asal atau kegiatannya."]],
+   q: [["Teacher: Good morning, class. Students: ____", ["Good night, Ma’am", "Good morning, Ma’am", "Goodbye", "See you"], 1],
+       ["My brother ___ a football player.", ["am", "are", "is", "be"], 2],
+       ["Rani and I ___ classmates.", ["is", "am", "are", "be"], 2],
+       ["Andi: This is my cousin, Budi. Sinta: ____", ["Nice to meet you", "Thank you", "I’m sorry", "Goodbye"], 0],
+       ["How are you? — ____", ["I’m twelve", "I’m fine, thanks", "I’m Dina", "I’m a student"], 1]] },
+ { judul: "Hobbies & Describing People", ket: "Membicarakan hobi, ciri fisik, dan sifat",
+   n: [["Talking about Hobbies", "What is your hobby? — My hobby is reading. I like playing badminton. Do you like singing? — Yes, I do.", "Setelah like, love, enjoy, kata kerja diberi -ing: I like swimming."],
+       ["Physical Appearance", "She has long straight hair. He is tall and thin. She has a round face and brown eyes.", "Pakai “has” untuk ciri yang dimiliki (rambut, mata) dan “is” untuk bentuk tubuh (tall, short, fat)."],
+       ["Personality", "My mother is kind and patient. Dito is friendly but a bit lazy.", "Sifat: kind (baik), friendly (ramah), smart (pintar), diligent (rajin), shy (pemalu)."]],
+   q: [["I enjoy ___ stories in my free time.", ["write", "writes", "writing", "wrote"], 2],
+       ["Lina ___ curly hair and black eyes.", ["is", "has", "have", "are"], 1],
+       ["Doni always helps other people. He is ___.", ["lazy", "rude", "kind", "shy"], 2],
+       ["What is your hobby? — ____", ["I am tall", "My hobby is drawing", "I have a cat", "I am fine"], 1],
+       ["The opposite of “tall” is ___.", ["thin", "short", "long", "big"], 1]] },
+ { judul: "Food, Beverages & Quantifiers", ket: "Jenis makanan-minuman, quantifiers, mendeskripsikan makanan dan bahan",
+   n: [["Food & Beverages", "Food: rice, bread, noodles, fried chicken. Beverages: water, milk, tea, juice. Countable: an apple, two eggs. Uncountable: water, sugar, rice.", "Food = makanan, beverage = minuman. Benda yang bisa dihitung boleh jamak (-s); yang tidak bisa dihitung tidak."],
+       ["Quantifiers", "many / a few + countable (many eggs). much / a little + uncountable (much sugar). some / a lot of + both. How many apples? How much milk?", "Pilih quantifier sesuai jenis benda. “Some” untuk kalimat positif, “any” untuk negatif dan pertanyaan."],
+       ["Describing Food & Ingredients", "Nasi goreng is delicious. The ingredients are rice, egg, onion, and soy sauce. Taste: sweet, sour, spicy, salty, bitter.", "Ingredients = bahan. Rasa: sweet (manis), sour (asam), spicy (pedas), salty (asin), bitter (pahit)."]],
+   q: [["Which one is a beverage?", ["Bread", "Noodles", "Orange juice", "Rice"], 2],
+       ["How ___ eggs do you need?", ["much", "many", "little", "any"], 1],
+       ["There isn’t ___ milk in the fridge.", ["much", "many", "a few", "an"], 0],
+       ["I add ___ sugar to my tea.", ["a few", "many", "a little", "an"], 2],
+       ["Sambal tastes very ___.", ["sweet", "spicy", "bitter", "sour"], 1]] },
+ { judul: "Things at Home & Imperatives", ket: "Benda di rumah, letaknya, dan kalimat perintah",
+   n: [["Things at Home", "Living room: sofa, TV. Bedroom: bed, pillow, wardrobe. Kitchen: stove, plate, spoon. Bathroom: towel, soap, toothbrush.", "Kenali benda di tiap ruangan beserta fungsinya, misalnya: We sleep on a bed."],
+       ["Where Is It?", "The cat is under the table. The book is on the desk. The shoes are in the box. The lamp is next to the bed.", "on (di atas), in (di dalam), under (di bawah), next to (di samping)."],
+       ["Imperatives", "Positive: Close the door. Sweep the floor. Negative: Don’t run in the house. Polite: Please turn off the lamp.", "Kalimat perintah diawali kata kerja dasar, larangan diawali Don’t, dan tambahkan Please agar sopan."]],
+   q: [["We cook food on the ___.", ["bed", "stove", "sofa", "towel"], 1],
+       ["You use a ___ to dry your body after a bath.", ["pillow", "plate", "towel", "spoon"], 2],
+       ["___ the window, please. It’s cold.", ["Closes", "Closing", "Close", "To close"], 2],
+       ["___ play with the knife! It’s dangerous.", ["Don’t", "Doesn’t", "Not", "No"], 0],
+       ["The cat sleeps ___ the table. (di bawah)", ["on", "in", "under", "next"], 2]] },
+ { judul: "Simple Present & Daily Habits", ket: "Simple present tense dan kebiasaan sehari-hari",
+   n: [["Simple Present Tense", "I / You / We / They + V1: I wake up at five. He / She / It + V1-s/es: She goes to school by bike.", "Dipakai untuk kebiasaan dan fakta. Kata kerja diberi -s/-es bila subjeknya he, she, it."],
+       ["Negative & Questions", "I don’t eat breakfast. He doesn’t watch TV. Do you study every night? Does she cook?", "Pakai do/does untuk bertanya dan don’t/doesn’t untuk negatif; kata kerjanya kembali ke bentuk dasar."],
+       ["Daily Habits", "always > usually > often > sometimes > never. I always brush my teeth before bed. He is never late.", "Adverb of frequency diletakkan sebelum kata kerja (I usually walk) dan sesudah to be (He is never late)."]],
+   q: [["My father ___ coffee every morning.", ["drink", "drinks", "drinking", "is drink"], 1],
+       ["We ___ to school on Sunday.", ["don’t go", "doesn’t go", "not go", "no go"], 0],
+       ["___ your sister help your mother?", ["Do", "Is", "Does", "Are"], 2],
+       ["Siti ___ her homework after dinner.", ["do", "does", "doing", "to do"], 1],
+       ["I ___ late for school. (tidak pernah)", ["am always", "am never", "never am", "always"], 1]] }
+];
 const KELAS = {
-  "kelas-7": { nama: "Kelas VII", rom: "VII", c: "c7", materi: [] },
+  "kelas-7": { nama: "Kelas VII", rom: "VII", c: "c7", materi: M7 },
   "kelas-8": { nama: "Kelas VIII", rom: "VIII", c: "c8", materi: [] },
   "kelas-9": { nama: "Kelas IX", rom: "IX", c: "c9", materi: [] }
 };
@@ -124,7 +184,7 @@ function dashboard() {
 function kelas(id) {
   const k = KELAS[id];
   const isi = k.materi.length
-    ? `<div class="list">${k.materi.map(m => `<a class="item" href="${m.link || "#" + id}"><span class="badge" style="width:44px;height:44px;font-size:1rem;border-radius:12px">✎</span><span><b>${m.judul}</b><br><small style="color:var(--muted)">${m.ket || ""}</small></span></a>`).join("")}</div>`
+    ? `<div class="list">${k.materi.map((m, i) => `<a class="item" href="${m.link || "#" + id + "-" + (i + 1)}"><span class="badge" style="width:44px;height:44px;font-size:1rem;border-radius:12px">✎</span><span><b>${m.judul}</b><br><small style="color:var(--muted)">${m.ket || ""}</small></span></a>`).join("")}</div>`
     : `<div class="empty"><div class="ic">✎</div><h2 style="margin:0">Materi belum ditambahkan</h2><p>Materi remedial ${k.nama} akan muncul di sini setelah guru mengunggahnya.</p></div>`;
   $m.innerHTML = `<section class="view" style="${vars(k)}">
     <a class="back" href="#dashboard">← Kembali ke dashboard</a>
@@ -132,8 +192,31 @@ function kelas(id) {
     ${isi}</section>`;
 }
 
+function materi(id, i) {
+  const k = KELAS[id], m = k.materi[i];
+  $m.innerHTML = `<section class="view" style="${vars(k)}">
+    <a class="back" href="#${id}">← Kembali ke ${k.nama}</a>
+    <div class="head"><div class="badge">${i + 1}</div><div><h1>${m.judul}</h1><p class="sub" style="margin:0">${m.ket}</p></div></div>
+    <h2>📘 Catatan · Notes</h2>
+    ${m.n.map(([t, en, idn]) => `<div class="note"><h3>${t}</h3><p>${en}</p><p class="id">${idn}</p></div>`).join("")}
+    <h2 class="sec">✍️ Latihan</h2>
+    ${m.q.map(([s, o], a) => `<div class="q"><p>${a + 1}. ${s}</p>${o.map((x, j) => `<label><input type="radio" name="q${a}" value="${j}"> ${"ABCD"[j]}. ${x}</label>`).join("")}</div>`).join("")}
+    <button class="btn" id="cek">Periksa Jawaban</button><span class="res" id="res"></span></section>`;
+  document.getElementById("cek").onclick = () => {
+    const res = document.getElementById("res");
+    if (document.querySelectorAll("input[type=radio]:checked").length < m.q.length) { res.textContent = "Jawab semua soal dulu, ya."; return; }
+    let skor = 0;
+    m.q.forEach(([, , b], a) => document.querySelectorAll(`[name=q${a}]`).forEach(r => {
+      const l = r.parentNode; l.classList.remove("ok", "no");
+      if (+r.value === b) { l.classList.add("ok"); if (r.checked) skor++; } else if (r.checked) l.classList.add("no");
+    }));
+    res.textContent = `Nilai: ${Math.round(skor / m.q.length * 100)} (${skor}/${m.q.length} benar)`;
+  };
+}
+
 function route() {
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1), s = h.match(/^(kelas-\d)-(\d+)$/);
+  if (s && KELAS[s[1]] && KELAS[s[1]].materi[s[2] - 1]) { renderNav(s[1]); materi(s[1], s[2] - 1); return window.scrollTo(0, 0); }
   const cur = KELAS[h] ? h : "dashboard";
   renderNav(cur);
   cur === "dashboard" ? dashboard() : kelas(cur);
