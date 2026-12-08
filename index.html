@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GJLS – Remedial Siswa</title>
+<meta name="claude:search" content="Dashboard remedial siswa bernama GJLS untuk Kelas VII, VIII, dan IX. Siswa memilih kelas lalu membuka materi remedial yang tersedia. Tampilan modern bergaya EdTech, minimalis lembut dengan sidebar dan kartu kelas berangka Romawi besar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6FB;--surface:#FFFFFF;--ink:#1C2638;--muted:#6B7689;--line:#E3E8F1;
+  --primary:#4F6BED;--primary-soft:#EAEEFD;
+  --c7:#3E8BF0;--c7s:#E6F0FD;--c8:#1FA394;--c8s:#E2F5F2;--c9:#8A5FE6;--c9s:#F0EAFC;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10151F;--surface:#18202D;--ink:#E8ECF3;--muted:#8E99AD;--line:#263042;
+  --primary:#7C93FF;--primary-soft:#222C4A;
+  --c7:#6AA8FF;--c7s:#1B2A40;--c8:#4CC9B9;--c8s:#16302D;--c9:#AF8BFF;--c9s:#2A2140;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151F;--surface:#18202D;--ink:#E8ECF3;--muted:#8E99AD;--line:#263042;--primary:#7C93FF;--primary-soft:#222C4A;--c7:#6AA8FF;--c7s:#1B2A40;--c8:#4CC9B9;--c8s:#16302D;--c9:#AF8BFF;--c9s:#2A2140;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:1.5rem 1rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2rem}
+.brand{display:flex;align-items:center;gap:.7rem;padding:0 .5rem;text-decoration:none;color:inherit}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.05rem}
+.brand b{font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.brand small{display:block;font-size:.75rem;color:var(--muted);font-weight:500}
+nav{display:flex;flex-direction:column;gap:.25rem}
+nav a{display:flex;align-items:center;gap:.75rem;padding:.7rem .85rem;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--primary-soft);color:var(--primary)}
+nav .dot{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.8}
+main{padding:2.5rem clamp(1rem,4vw,3rem);max-width:1100px;width:100%}
+h1{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;letter-spacing:-.025em;line-height:1.2}
+.sub{color:var(--muted);margin-top:.4rem;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:2.5rem;margin:2rem 0 2.5rem;padding:1.25rem 1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.stats div b{display:block;font-size:1.5rem;font-weight:800}
+.stats div span{font-size:.85rem;color:var(--muted)}
+h2{font-size:1.1rem;font-weight:700;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.kelas{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem;text-decoration:none;color:inherit;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .2s,transform .2s}
+.kelas:hover{border-color:var(--k);transform:translateY(-2px)}
+.kelas:focus-visible,nav a:focus-visible,.back:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.kelas .rom{position:absolute;top:-.6rem;right:.8rem;font-size:7rem;font-weight:800;letter-spacing:-.05em;color:var(--ks);line-height:1;user-select:none}
+.kelas h3{position:relative;font-size:1.25rem;font-weight:800}
+.kelas p{position:relative;color:var(--muted);font-size:.9rem}
+.kelas .pill{position:relative;align-self:flex-start;margin-top:.9rem;font-size:.8rem;font-weight:700;color:var(--k);background:var(--ks);padding:.3rem .75rem;border-radius:99px}
+.back{display:inline-flex;gap:.4rem;align-items:center;color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem;margin-bottom:1.25rem}
+.head{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+.badge{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:1.5rem;background:var(--ks);color:var(--k);flex:none}
+.list{display:flex;flex-direction:column;gap:.75rem}
+.item{display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.25rem;text-decoration:none;color:inherit}
+.item:hover{border-color:var(--k)}
+.empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:20px;padding:3rem 1.5rem;text-align:center}
+.empty .ic{width:56px;height:56px;margin:0 auto 1rem;border-radius:16px;background:var(--ks);color:var(--k);display:grid;place-items:center;font-size:1.6rem}
+.empty p{color:var(--muted);max-width:42ch;margin:.4rem auto 0}
+.view{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  aside{position:sticky;top:env(safe-area-inset-top,0px);height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:.75rem 1rem;z-index:10;border-right:0;border-bottom:1px solid var(--line)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+  .brand small{display:none}
+  nav{flex-direction:row}
+  nav a{padding:.5rem .65rem;font-size:.85rem}
+  nav a .dot,nav a[href="#dashboard"] .t{display:none}
+  main{padding-top:1.5rem}
+  .stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <a class="brand" href="#dashboard"><span class="logo">G</span><span><b>GJLS</b><small>Ruang Remedial</small></span></a>
+    <nav id="nav"></nav>
+  </aside>
+  <main id="main"></main>
+</div>
+<script>
+// Tambahkan materi di sini: { judul: "...", ket: "...", link: "..." }
+const KELAS = {
+  "kelas-7": { nama: "Kelas VII", rom: "VII", c: "c7", materi: [] },
+  "kelas-8": { nama: "Kelas VIII", rom: "VIII", c: "c8", materi: [] },
+  "kelas-9": { nama: "Kelas IX", rom: "IX", c: "c9", materi: [] }
+};
+const $m = document.getElementById("main"), $n = document.getElementById("nav");
+const vars = k => `--k:var(--${k.c});--ks:var(--${k.c}s)`;
+const total = () => Object.values(KELAS).reduce((a, k) => a + k.materi.length, 0);
+
+function renderNav(cur) {
+  $n.innerHTML = `<a href="#dashboard" class="${cur === "dashboard" ? "on" : ""}">▦ <span class="t">Dashboard</span></a>` +
+    Object.entries(KELAS).map(([id, k]) =>
+      `<a href="#${id}" class="${cur === id ? "on" : ""}" style="${vars(k)}"><span class="dot" style="background:var(--k)"></span>${k.rom}</a>`).join("");
+}
+
+function dashboard() {
+  const jam = new Date().getHours();
+  const salam = jam < 11 ? "Selamat pagi" : jam < 15 ? "Selamat siang" : jam < 18 ? "Selamat sore" : "Selamat malam";
+  $m.innerHTML = `<section class="view">
+    <h1>${salam}, siap memperbaiki nilai?</h1>
+    <p class="sub">Pilih kelasmu, lalu kerjakan materi remedial satu per satu sampai tuntas.</p>
+    <div class="stats">
+      <div><b>3</b><span>Kelas tersedia</span></div>
+      <div><b>${total()}</b><span>Materi remedial</span></div>
+      <div><b>${new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</b><span>Hari ini</span></div>
+    </div>
+    <h2>Pilih kelas</h2>
+    <div class="grid">${Object.entries(KELAS).map(([id, k]) => `
+      <a class="kelas" href="#${id}" style="${vars(k)}">
+        <span class="rom" aria-hidden="true">${k.rom}</span>
+        <h3>${k.nama}</h3>
+        <p>Materi remedial ${k.nama}</p>
+        <span class="pill">${k.materi.length ? k.materi.length + " materi" : "Segera hadir"}</span>
+      </a>`).join("")}
+    </div></section>`;
+}
+
+function kelas(id) {
+  const k = KELAS[id];
+  const isi = k.materi.length
+    ? `<div class="list">${k.materi.map(m => `<a class="item" href="${m.link || "#" + id}"><span class="badge" style="width:44px;height:44px;font-size:1rem;border-radius:12px">✎</span><span><b>${m.judul}</b><br><small style="color:var(--muted)">${m.ket || ""}</small></span></a>`).join("")}</div>`
+    : `<div class="empty"><div class="ic">✎</div><h2 style="margin:0">Materi belum ditambahkan</h2><p>Materi remedial ${k.nama} akan muncul di sini setelah guru mengunggahnya.</p></div>`;
+  $m.innerHTML = `<section class="view" style="${vars(k)}">
+    <a class="back" href="#dashboard">← Kembali ke dashboard</a>
+    <div class="head"><div class="badge">${k.rom}</div><div><h1>${k.nama}</h1><p class="sub" style="margin:0">${k.materi.length} materi remedial</p></div></div>
+    ${isi}</section>`;
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  const cur = KELAS[h] ? h : "dashboard";
+  renderNav(cur);
+  cur === "dashboard" ? dashboard() : kelas(cur);
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
